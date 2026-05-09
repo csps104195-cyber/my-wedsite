@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暖口安心 | NOVA LAB — Samsung Solve for Tomorrow 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+:root{--sb:#1428A0;--sb2:#2539C1;--sc:#00B0EF;--bk:#000;--wh:#fff;--g50:#F8F8F8;--g100:#F0F0F0;--g200:#E0E0E0;--g400:#AAAAAA;--g600:#666;--g800:#333;--r:#FF3B30;--y:#FF9500;--g:#34C759;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',-apple-system,sans-serif;background:var(--wh);color:var(--bk);-webkit-font-smoothing:antialiased;}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.02em;}
+h2{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-0.01em;}
+h3{font-size:1rem;font-weight:700;}
+p{font-size:1rem;line-height:1.75;color:#222;font-weight:400;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;background:var(--bk);display:flex;align-items:center;padding:0 48px;justify-content:space-between;}
+.n-brand{display:flex;align-items:center;gap:20px;}
+.n-sam{color:var(--wh);font-size:1.35rem;font-weight:700;letter-spacing:.04em;text-decoration:none;}
+.n-div{width:1px;height:16px;background:rgba(255,255,255,.3);}
+.n-proj{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:300;letter-spacing:.04em;}
+.n-links{display:flex;gap:28px;list-style:none;}
+.n-links span{color:rgba(255,255,255,.6);font-size:.78rem;font-weight:300;letter-spacing:.02em;transition:color .2s;cursor:pointer;user-select:none;}
+.n-links span:hover{color:var(--wh);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--bk);display:grid;grid-template-rows:1fr auto;padding-top:56px;position:relative;overflow:hidden;}
+.h-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,40,160,.4) 0%,transparent 60%),radial-gradient(ellipse 70% 60% at 80% 50%,rgba(0,176,239,.07) 0%,transparent 70%);pointer-events:none;}
+.h-content{display:flex;flex-direction:column;justify-content:center;padding:80px 48px 60px;max-width:780px;position:relative;}
+.h-badge{display:inline-flex;align-items:center;gap:12px;margin-bottom:32px;}
+.h-tag{background:var(--sb);color:var(--wh);font-size:.68rem;font-weight:700;letter-spacing:.12em;padding:5px 12px;text-transform:uppercase;}
+.h-comp{color:rgba(255,255,255,.45);font-size:.75rem;letter-spacing:.04em;}
+.hero h1{color:var(--wh);margin-bottom:24px;}
+.hero h1 span{color:var(--sc);}
+.h-desc{color:rgba(255,255,255,.55);font-size:1.05rem;max-width:500px;line-height:1.75;font-weight:300;margin-bottom:40px;}
+.h-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-p{display:inline-block;background:var(--sb);color:var(--wh);padding:14px 32px;font-size:.85rem;font-weight:700;letter-spacing:.03em;text-decoration:none;border:none;cursor:pointer;transition:background .2s,transform .2s;}
+.btn-p:hover{background:var(--sb2);transform:translateY(-1px);}
+.btn-o{display:inline-block;background:transparent;color:var(--wh);padding:13px 32px;font-size:.85rem;font-weight:700;letter-spacing:.03em;text-decoration:none;border:1px solid rgba(255,255,255,.35);transition:border-color .2s,transform .2s;}
+.btn-o:hover{border-color:var(--wh);transform:translateY(-1px);}
+.h-scroll{padding:24px 48px;display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.25);font-size:.7rem;letter-spacing:.12em;position:relative;}
+.h-scroll-line{width:32px;height:1px;background:rgba(255,255,255,.25);}
+
+/* STATS */
+.stats{background:var(--sb);padding:40px 48px;}
+.stats-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.st{padding:0 32px;border-right:1px solid rgba(255,255,255,.2);}
+.st:first-child{padding-left:0;}
+.st:last-child{border-right:none;}
+.st-n{font-size:2.4rem;font-weight:700;color:var(--wh);line-height:1;margin-bottom:8px;letter-spacing:-.02em;}
+.st-l{font-size:.78rem;color:rgba(255,255,255,.85);font-weight:400;line-height:1.5;}
+
+/* SECTIONS */
+.sec{padding:96px 48px;max-width:1100px;margin:0 auto;}
+.lbl{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--sb);margin-bottom:16px;display:block;}
+.sec h2{color:var(--bk);margin-bottom:20px;}
+.lead{font-size:1.05rem;color:#222;max-width:580px;line-height:1.75;font-weight:400;margin-bottom:56px;}
+
+/* MOTIVATION */
+.motiv-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.motiv-text p{margin-bottom:20px;}
+.motiv-q{border-left:3px solid var(--sb);padding:24px 28px;background:var(--g50);margin-top:32px;}
+.motiv-q p{font-size:1rem;color:var(--g800);line-height:1.8;font-style:italic;font-weight:400;margin:0;}
+.motiv-q .tg{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--sb);margin-top:14px;font-style:normal;}
+.motiv-vis{background:var(--bk);padding:48px;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;position:relative;overflow:hidden;}
+.motiv-vis::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(20,40,160,.7) 0%,transparent 100%);}
+.motiv-big{position:relative;z-index:1;font-size:clamp(3rem,6vw,5rem);font-weight:900;line-height:1;color:var(--wh);letter-spacing:-.03em;}
+.motiv-big span{color:var(--sc);}
+
+/* DARK BG */
+.bg-dk{background:var(--bk);}
+.bg-dk .sec h2{color:var(--wh);}
+.bg-dk .lbl{color:var(--sc);}
+.bg-dk .lead{color:rgba(255,255,255,.85);}
+
+/* TECH */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);}
+.tc{background:var(--bk);padding:40px 28px;transition:background .2s;}
+.tc:hover{background:rgba(255,255,255,.05);}
+.tc-n{font-size:.68rem;font-weight:700;color:var(--sc);letter-spacing:.1em;margin-bottom:20px;display:block;}
+.tc h3{font-size:.95rem;font-weight:700;color:var(--wh);margin-bottom:12px;}
+.tc p{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.8);}
+.tc-chip{display:inline-block;border:1px solid rgba(0,176,239,.5);color:var(--sc);font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:3px 10px;margin-top:14px;text-transform:uppercase;}
+
+/* LED */
+.led-wrap{background:var(--bk);padding:96px 48px;}
+.led-in{max-width:1100px;margin:0 auto;}
+.led-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.08);margin-top:56px;}
+.lp{padding:48px 32px;}
+.lp.lp-r{background:rgba(255,59,48,.06);}
+.lp.lp-y{background:rgba(255,149,0,.06);}
+.lp.lp-g{background:rgba(52,199,89,.06);}
+.l-ind{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
+.l-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.l-dot.r{background:var(--r);box-shadow:0 0 14px rgba(255,59,48,.7);}
+.l-dot.y{background:var(--y);box-shadow:0 0 14px rgba(255,149,0,.7);}
+.l-dot.g{background:var(--g);box-shadow:0 0 14px rgba(52,199,89,.7);}
+.l-state{font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;}
+.l-state.r{color:var(--r);}
+.l-state.y{color:var(--y);}
+.l-state.g{color:var(--g);}
+.l-temp{font-size:2.6rem;font-weight:700;color:var(--wh);line-height:1;margin-bottom:12px;letter-spacing:-.02em;}
+.l-desc{font-size:.8rem;color:rgba(255,255,255,.8);line-height:1.65;font-weight:400;margin-bottom:20px;}
+.l-buz{font-size:.7rem;color:rgba(255,255,255,.3);margin-bottom:14px;font-weight:300;}
+.l-voice{font-size:1.05rem;font-weight:700;color:var(--wh);border-left:2px solid;padding-left:12px;}
+.l-voice.r{border-color:var(--r);}
+.l-voice.y{border-color:var(--y);}
+.l-voice.g{border-color:var(--g);}
+
+/* SDGs */
+.sdg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.sc-card{padding:40px 32px;border:1px solid var(--g200);transition:border-color .2s,transform .2s;}
+.sc-card:hover{border-color:var(--sb);transform:translateY(-2px);}
+.sc-tag{display:inline-block;background:var(--sb);color:var(--wh);font-size:.62rem;font-weight:700;padding:4px 10px;margin-bottom:20px;letter-spacing:.05em;}
+.sc-big{font-size:4rem;font-weight:700;color:var(--g100);line-height:1;margin-bottom:14px;letter-spacing:-.03em;}
+.sc-title{font-size:.95rem;font-weight:700;color:var(--bk);margin-bottom:12px;}
+.sc-desc{font-size:.8rem;color:#222;line-height:1.7;font-weight:400;}
+
+/* VISION */
+.vis-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.vi{padding:36px 32px;border-top:1px solid var(--g200);border-right:1px solid var(--g200);}
+.vi:nth-child(2n){border-right:none;}
+.vi:nth-child(n+3){border-top:1px solid var(--g200);}
+.vi h3{font-size:.95rem;font-weight:700;margin-bottom:12px;color:var(--bk);}
+.vi p{font-size:.82rem;}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g200);border:1px solid var(--g200);margin-top:48px;}
+.tm{background:var(--wh);padding:40px 28px;transition:background .2s;}
+.tm:hover{background:var(--g50);}
+.tm-init{width:56px;height:56px;background:var(--sb);color:var(--wh);font-size:1.3rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.tm-name{font-size:.95rem;font-weight:700;color:var(--bk);margin-bottom:4px;}
+.tm-role{font-size:.7rem;color:var(--g400);letter-spacing:.05em;font-weight:300;text-transform:uppercase;}
+
+/* REFS */
+.ref-list{margin-top:48px;}
+.ri{display:flex;align-items:flex-start;gap:24px;padding:22px 0;border-bottom:1px solid var(--g200);text-decoration:none;color:var(--bk);transition:opacity .2s;}
+.ri:first-child{border-top:1px solid var(--g200);}
+.ri:hover{opacity:.55;}
+.ri-n{font-size:.68rem;font-weight:700;color:var(--sb);letter-spacing:.08em;min-width:28px;padding-top:2px;}
+.ri-c{flex:1;}
+.ri-t{font-size:.88rem;font-weight:500;color:var(--bk);margin-bottom:3px;line-height:1.5;}
+.ri-s{font-size:.72rem;color:#555;font-weight:400;}
+.ri-a{font-size:.88rem;color:var(--g400);flex-shrink:0;padding-top:2px;}
+
+/* CONTACT */
+.contact{background:var(--sb);padding:96px 48px;}
+.contact-in{max-width:1100px;margin:0 auto;}
+.contact h2{color:var(--wh);margin-bottom:16px;}
+.contact .lbl{color:rgba(255,255,255,.55);}
+.c-desc{color:rgba(255,255,255,.65);font-size:1rem;max-width:480px;margin-bottom:48px;font-weight:300;line-height:1.7;}
+.c-cards{display:flex;gap:16px;flex-wrap:wrap;}
+.c-card{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.1);padding:20px 28px;text-decoration:none;color:var(--wh);transition:background .2s;min-width:260px;}
+.c-card:hover{background:rgba(255,255,255,.18);}
+.c-lbl{font-size:.72rem;color:rgba(255,255,255,.55);margin-bottom:2px;font-weight:300;}
+.c-val{font-size:.85rem;font-weight:700;}
+
+/* FOOTER */
+footer{background:var(--bk);padding:28px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.f-l{color:rgba(255,255,255,.3);font-size:.7rem;letter-spacing:.04em;font-weight:300;}
+.f-sam{color:var(--wh);font-weight:700;letter-spacing:.04em;}
+.f-r{color:rgba(255,255,255,.2);font-size:.68rem;letter-spacing:.04em;font-weight:300;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .n-links{display:flex;gap:12px;flex-wrap:wrap;}
+  .n-links span{font-size:.65rem;}
+  .sec{padding:64px 20px;}
+  .h-content{padding:60px 20px 40px;}
+  .stats{padding:40px 20px;}
+  .stats-in{grid-template-columns:1fr 1fr;gap:32px;}
+  .st{border-right:none;padding:0;}
+  .motiv-grid,.sdg-grid,.vis-cols{grid-template-columns:1fr;}
+  .vi{border-right:none;}
+  .led-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .contact{padding:64px 20px;}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start;}
+  .led-wrap{padding:64px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="n-brand">
+    <span class="n-sam">NOVA LAB</span>
+    <div class="n-div"></div>
+    <span class="n-proj">Solve for Tomorrow 2026</span>
+  </div>
+  <ul class="n-links">
+    <li><span onclick="document.getElementById('motiv').scrollIntoView({behavior:'smooth'})">動機</span></li>
+    <li><span onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'})">技術</span></li>
+    <li><span onclick="document.getElementById('led').scrollIntoView({behavior:'smooth'})">警示系統</span></li>
+    <li><span onclick="document.getElementById('sdgs').scrollIntoView({behavior:'smooth'})">SDGs</span></li>
+    <li><span onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'})">團隊</span></li>
+    <li><span onclick="document.getElementById('refs').scrollIntoView({behavior:'smooth'})">參考資料</span></li>
+    <li><span onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">聯絡</span></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="h-bg"></div>
+  <div class="h-content">
+    <div class="h-badge">
+      <span class="h-tag">NOVA LAB</span>
+      <span class="h-comp">第七屆三星 Solve for Tomorrow 競賽作品</span>
+    </div>
+    <h1>暖口<span>安心</span></h1>
+    <p class="h-desc">智慧感溫餐具系統，結合致冷晶片、紅外線感測與三色 LED 警示，讓每一口飲食都在安全溫度內，守護幼童與長者的飲食健康。</p>
+    <div class="h-btns">
+      <span class="btn-p" style="cursor:pointer;user-select:none;" onclick="document.getElementById('motiv').scrollIntoView({behavior:'smooth'})">訪問官方網站</span>
+      <span class="btn-o" onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;user-select:none;">了解技術架構</span>
+    </div>
+  </div>
+  <div class="h-scroll"><div class="h-scroll-line"></div>SCROLL</div>
+</div>
+
+<div class="stats">
+  <div class="stats-in">
+    <div class="st"><div class="st-n">65°C</div><div class="st-l">國際癌症研究機構認定<br>食道癌風險臨界溫度</div></div>
+    <div class="st"><div class="st-n">1.92×</div><div class="st-l">過燙飲食引發食道癌<br>相對風險倍數</div></div>
+    <div class="st"><div class="st-n">1,980</div><div class="st-l">2022年台灣食道癌<br>死亡人數</div></div>
+    <div class="st"><div class="st-n">572K+</div><div class="st-l">2018年全球食道癌<br>新診斷病例數</div></div>
+  </div>
+</div>
+
+<div id="motiv">
+<div class="sec reveal">
+  <span class="lbl">壹 — 參賽動機與願景</span>
+  <h2>從生活痛點<br>到解決方案</h2>
+  <p class="lead">進食過熱食物造成口腔燙傷的情況十分常見。舌頭燙傷後往往需要數天至數週才能完全恢復，即使透過吹涼，仍難以準確判斷食物是否達到安全入口溫度。</p>
+  <div class="motiv-grid">
+    <div class="motiv-text">
+      <p>我們希望將生活中發現的問題轉化為可落地的作品。「暖口安心」的最終目標是降低 0–5 歲幼童因高溫食物造成的食道癌及口腔癌風險。</p>
+      <p>該系統整合市面上已被市場證實可行的技術，期望未來能被運用於托嬰所、餐廳、養老院、發展程度較低的地區及醫療場域。</p>
+      <div class="motiv-q">
+        <p>「正因我們是高中生，所以更應該為了自己的未來負責。沒有人一開始就能做到百分百準備好，而是透過一次又一次的挫折，讓我們更接近目標一步。」</p>
+        <span class="tg">WE JUST — DOING — BUILD — TRY AGAIN</span>
+      </div>
+    </div>
+    <div class="motiv-vis">
+      <div class="motiv-big">每一<br>口<span>安心</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="bg-dk" id="tech">
+<div class="sec reveal">
+  <span class="lbl">貳 — 創意與科技應用</span>
+  <h2>五大核心<br>技術架構</h2>
+  <p class="lead">結合致冷晶片、紅外線感測、蜂鳴器警示、三色 LED 與藍牙語音互動，打造整合式智慧感溫餐具系統。</p>
+  <div class="tech-grid">
+    <div class="tc"><span class="tc-n">01</span><h3>致冷晶片降溫系統</h3><p>食物溫度 ≥40°C 時自動啟動降溫；≤37°C 時停止，精準控制安全入口溫度。</p><span class="tc-chip">主動降溫</span></div>
+    <div class="tc"><span class="tc-n">02</span><h3>紅外線溫度感測</h3><p>非接觸式即時量測食物內部溫度，解決「外表涼、內部仍高溫」的判斷落差，杜絕衛生疑慮。</p><span class="tc-chip">非接觸式</span></div>
+    <div class="tc"><span class="tc-n">03</span><h3>蜂鳴器警示系統</h3><p>溫度 ≥40°C 時開啟蜂鳴器；≤37°C 時自動關閉。以適中音量提醒，避免幼童受聲音驚嚇。</p><span class="tc-chip">幼童友善</span></div>
+    <div class="tc"><span class="tc-n">04</span><h3>三色 LED 可視化</h3><p>紅、黃、綠三色燈號搭配 OLED 顯示，不需查看數字，即可一眼判斷進食安全狀態。</p><span class="tc-chip">直覺判讀</span></div>
+    <div class="tc"><span class="tc-n">05</span><h3>ESP32 藍牙語音</h3><p>搭載 ESP32 開發板，依溫度狀態播放對應語音提示，提升照護體驗與互動感。</p><span class="tc-chip">ESP32</span></div>
+  </div>
+</div>
+</div>
+
+<div class="led-wrap" id="led">
+  <div class="led-in">
+    <div class="reveal">
+      <span class="lbl" style="color:var(--sc)">參 — 危險可視化警示機制</span>
+      <h2 style="color:var(--wh)">三色 LED<br>警示系統</h2>
+      <p style="color:rgba(255,255,255,.8);max-width:520px;font-weight:400;font-size:1rem;line-height:1.75;margin-top:16px">搭配蜂鳴器與藍牙語音，三種溫度狀態對應三種明確回饋，讓照護者不需猜測、即時判斷進食安全。</p>
+    </div>
+    <div class="led-grid reveal">
+      <div class="lp lp-r">
+        <div class="l-ind"><div class="l-dot r"></div><span class="l-state r">DANGER</span></div>
+        <div class="l-temp">≥ 40°C</div>
+        <p class="l-desc">食物溫度過高，存在嚴重燙傷風險。致冷晶片持續降溫中，請勿進食。</p>
+        <p class="l-buz">蜂鳴器 — 開啟</p>
+        <div class="l-voice r">「警告溫度過高」</div>
+      </div>
+      <div class="lp lp-y">
+        <div class="l-ind"><div class="l-dot y"></div><span class="l-state y">CAUTION</span></div>
+        <div class="l-temp">39–39.5°C</div>
+        <p class="l-desc">溫度接近安全範圍，仍請繼續等待，暫勿讓幼童進食。</p>
+        <p class="l-buz">蜂鳴器 — 開啟</p>
+        <div class="l-voice y">「溫度升高，請小心」</div>
+      </div>
+      <div class="lp lp-g">
+        <div class="l-ind"><div class="l-dot g"></div><span class="l-state g">SAFE</span></div>
+        <div class="l-temp">≤ 37°C</div>
+        <p class="l-desc">食物已達安全入口溫度，蜂鳴器自動關閉，可以放心進食。</p>
+        <p class="l-buz">蜂鳴器 — 關閉</p>
+        <div class="l-voice g">「開吃」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sdgs">
+<div class="sec reveal">
+  <span class="lbl">肆 — 永續發展貢獻</span>
+  <h2>回應聯合國<br>SDGs 目標</h2>
+  <p class="lead">「暖口安心」的設計理念對應三項核心永續發展指標，兼顧健康促進、科技創新與永續消費。</p>
+  <div class="sdg-grid">
+    <div class="sc-card"><span class="sc-tag">SDG 3</span><div class="sc-big">3</div><div class="sc-title">健康與福祉</div><p class="sc-desc">透過智慧感溫技術，降低幼童、長者及一般大眾因過燙食物導致的口腔、食道傷害與食道癌發生率。</p></div>
+    <div class="sc-card"><span class="sc-tag">SDG 9</span><div class="sc-big">9</div><div class="sc-title">產業、創新與基礎建設</div><p class="sc-desc">開發高品質、可靠、可永續推廣的智慧感溫系統，以可落地方案推動飲食安全科技的產業化與普及化。</p></div>
+    <div class="sc-card"><span class="sc-tag">SDG 12</span><div class="sc-big">12</div><div class="sc-title">負責任的消費與生產</div><p class="sc-desc">鼓勵理性安全的飲食行為，將「安全入口」納入標準服務流程，降低因燙傷帶來的醫療資源消耗。</p></div>
+  </div>
+</div>
+</div>
+
+<div style="background:var(--g50)">
+<div class="sec reveal">
+  <span class="lbl">伍 — 結論與未來目標</span>
+  <h2>長期發展<br>與社會貢獻</h2>
+  <p class="lead">暖口安心不只是一項作品——而是針對全球健康概念的重要推手，期許從根本改變飲食安全的標準。</p>
+  <div class="vis-cols">
+    <div class="vi"><h3>目標推廣場域</h3><p>托嬰所、餐廳、養老院、醫療場域、偏鄉地區，以及社會發展程度較低的國家，讓所有族群享有同等的飲食安全保護。</p></div>
+    <div class="vi"><h3>商業策略</h3><p>以「技術移轉」、「可落地方案」、「整合技術能力」三大主軸為核心，透過官方網站與社群口碑，逐步建立市場影響力。</p></div>
+    <div class="vi"><h3>長期機構合作</h3><p>期許與醫院、托育機構及社會組織簽署長期合約，建立穩定的合作生態系，持續深化飲食安全的社會影響力。</p></div>
+    <div class="vi"><h3>終極關懷</h3><p>特別關注嬰幼兒、長者等對溫度敏感的族群，在餐具中導入即時溫度提醒機制，將「安全入口」變成標準服務流程。</p></div>
+  </div>
+</div>
+</div>
+
+<div id="team">
+<div class="sec reveal">
+  <span class="lbl">陸 — 核心團隊</span>
+  <h2>NOVA LAB<br>超新星</h2>
+  <p class="lead">四位來自高中的創作者，因為一個生活中的痛點，決定走出舒適圈，用科技守護每一口飲食的安全。</p>
+  <div class="team-grid">
+    <div class="tm"><div class="tm-init">王</div><div class="tm-name">王婕羽</div><div class="tm-role">Team Member</div></div>
+    <div class="tm"><div class="tm-init">王</div><div class="tm-name">王紫瑄</div><div class="tm-role">Team Member</div></div>
+    <div class="tm"><div class="tm-init">黃</div><div class="tm-name">黃懷葦</div><div class="tm-role">Team Member</div></div>
+    <div class="tm"><div class="tm-init">廖</div><div class="tm-name">廖笙宏</div><div class="tm-role">Team Member</div></div>
+  </div>
+</div>
+</div>
+
+<div style="background:var(--g50)" id="refs">
+<div class="sec reveal">
+  <span class="lbl">柒 — 參考資料</span>
+  <h2>研究依據</h2>
+  <p class="lead">本作品之數據與論述建立在以下學術文獻、醫療資源及新聞報導之上。</p>
+  <div class="ref-list">
+    <a href="https://health.ltn.com.tw/article/breakingnews/4750217" target="_blank" class="ri"><span class="ri-n">01</span><div class="ri-c"><div class="ri-t">吞嚥卡卡恐是警訊！過燙飲食罹癌風險翻近 2 倍</div><div class="ri-s">自由健康網</div></div><span class="ri-a">↗</span></a>
+    <a href="https://www.healthnews.com.tw/article/61000" target="_blank" class="ri"><span class="ri-n">02</span><div class="ri-c"><div class="ri-t">吃燙食小心增食道癌風險！專家列 3 點提醒防癌上身</div><div class="ri-s">健康醫療網</div></div><span class="ri-a">↗</span></a>
+    <a href="https://www.canceraway.org.tw/page.php?IDno=2220" target="_blank" class="ri"><span class="ri-n">03</span><div class="ri-c"><div class="ri-t">食道癌（Esophageal Cancer）</div><div class="ri-s">財團法人台灣癌症基金會</div></div><span class="ri-a">↗</span></a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33603224/" target="_blank" class="ri"><span class="ri-n">04</span><div class="ri-c"><div class="ri-t">Global burden and epidemiology of Barrett oesophagus and oesophageal cancer</div><div class="ri-s">PubMed — National Library of Medicine</div></div><span class="ri-a">↗</span></a>
+    <a href="https://news.uchicago.edu/story/uchicago-medicine-study-finds-instant-noodles-make-nearly-one-third-childhood-burn-injuries" target="_blank" class="ri"><span class="ri-n">05</span><div class="ri-c"><div class="ri-t">Instant noodles make up nearly one-third of childhood burn injuries, study finds</div><div class="ri-s">University of Chicago News</div></div><span class="ri-a">↗</span></a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/26590941/" target="_blank" class="ri"><span class="ri-n">06</span><div class="ri-c"><div class="ri-t">Hot Food and Beverage Consumption and the Risk of Esophageal Cancer: A Meta-Analysis</div><div class="ri-s">PubMed — National Library of Medicine</div></div><span class="ri-a">↗</span></a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/36702681/" target="_blank" class="ri"><span class="ri-n">07</span><div class="ri-c"><div class="ri-t">Pediatric instant noodle burns: A ten-year single center retrospective study</div><div class="ri-s">PubMed — National Library of Medicine</div></div><span class="ri-a">↗</span></a>
+    <a href="https://ttnews.tw/keji/1753222222637193.html" target="_blank" class="ri"><span class="ri-n">08</span><div class="ri-c"><div class="ri-t">寶寶粥不加熱可以吃嗎：寶寶粥溫度的選擇與安全指南</div><div class="ri-s">時時頭條</div></div><span class="ri-a">↗</span></a>
+    <a href="https://health.ettoday.net/news/2824154" target="_blank" class="ri"><span class="ri-n">09</span><div class="ri-c"><div class="ri-t">吃太燙「恐罹 3 疾病」！最佳入口溫度曝</div><div class="ri-s">ETtoday 健康雲</div></div><span class="ri-a">↗</span></a>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32527705/" target="_blank" class="ri"><span class="ri-n">10</span><div class="ri-c"><div class="ri-t">Fatal laryngeal burn from ingestion of a hot fish cake: Case report and literature review</div><div class="ri-s">PubMed — National Library of Medicine</div></div><span class="ri-a">↗</span></a>
+  </div>
+</div>
+</div>
+
+<div class="contact" id="contact">
+  <div class="contact-in reveal">
+    <span class="lbl">聯絡資訊</span>
+    <h2>NOVA LAB</h2>
+    <p class="c-desc">如有合作洽詢或競賽相關問題，歡迎透過以下管道與我們聯繫。</p>
+    <div class="c-cards">
+      <a href="https://smart-thermal-bite.base44.app/" target="_blank" class="c-card">
+        <div><div class="c-lbl">製作小組</div><div class="c-val">NOVA LAB</div></div>
+      </a>
+      <a href="mailto:csps.104195@chc.edu.tw" class="c-card">
+        <div><div class="c-lbl">聯絡信箱</div><div class="c-val">csps.104195@chc.edu.tw</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-l"><span class="f-sam">智慧感溫系統</span> &nbsp;Solve for Tomorrow 2026 &nbsp;|&nbsp; NOVA LAB 超新星 &nbsp;|&nbsp; 暖口安心</span>
+  <span class="f-r">中華民國 115 年 &nbsp;|&nbsp; 第七屆三星競賽作品</span>
+</footer>
+
+<script>
+const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('on'),i*60);io.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
